@@ -1,6 +1,7 @@
 import React from 'react';
 import Translation from './Translations';
 import Icon from './Icon/Icon';
+import urls from '../virkailija-raamit-oph.json';
 const style ={
     float: "right",
     marginTop: 10,
@@ -25,6 +26,7 @@ const mobileStyle={
 }
 
 export default ({userData, signOutStyle, device}) =>{
+    const logoutUrl = `${urls["cas.logout"]}?service=${encodeURIComponent(window.location.origin)}`;
     let userName = '';
 
     if(userData){
@@ -41,7 +43,7 @@ export default ({userData, signOutStyle, device}) =>{
             <a className="nav-link" href="/henkilo-ui/omattiedot" style={desktopStyle}>
                 <Icon name="settings"/> {userName ? userName:''}
             </a>
-            <a className="nav-link" href="/service-provider-app/saml/logout" style={desktopStyle}><Icon name="logout"/><Translation trans="logout"/></a>
+            <a className="nav-link" href={logoutUrl} style={desktopStyle}><Icon name="logout"/><Translation trans="logout"/></a>
         </span>;
     }else if(device === 'mobile'){
         content = <span>
@@ -60,7 +62,7 @@ export default ({userData, signOutStyle, device}) =>{
             </a>
 
 
-            <a className="nav-link" href="/service-provider-app/saml/logout" style={mobileStyle}>
+            <a className="nav-link" href={logoutUrl} style={mobileStyle}>
                 <div style={mobileStyle} className="links">
                     <Icon name="logout"/> <Translation trans="logout"/>
                 </div>
